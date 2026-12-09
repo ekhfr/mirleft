@@ -2,9 +2,11 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import LanguageSwitcher from "../LanguageSwitcher";
 
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
+
 async function getRooms() {
   try {
-    const res = await fetch("http://localhost:3001/rooms", {
+    const res = await fetch(`${API_URL}/rooms`, {
       cache: "no-store",
     });
     if (!res.ok) throw new Error("Failed to fetch rooms");
