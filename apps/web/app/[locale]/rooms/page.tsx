@@ -6,7 +6,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 async function getRooms() {
   try {
-    const res = await fetch(`${API_URL}/rooms`, {
+    const res = await fetch("https://api-production-83809537.up.railway.app/rooms", {
       cache: "no-store",
     });
     if (!res.ok) throw new Error("Failed to fetch rooms");
