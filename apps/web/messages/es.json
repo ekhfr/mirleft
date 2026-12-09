@@ -1,0 +1,22 @@
+{
+  "Home": {
+    "title": "Casa de Huéspedes Mirleft",
+    "subtitle": "Ecoturismo en el corazón de Marruecos",
+    "intro": "Energía solar, verduras orgánicas del jardín y vistas excepcionales de los arcos de Legzira.",
+    "cta": "Descubrir nuestras habitaciones",
+    "roomsTitle": "Nuestras Habitaciones",
+    "loading": "Cargando habitaciones desde la API..."
+  },
+  "Rooms": {
+    "title": "Nuestras Habitaciones y Suites",
+    "back": "Volver al inicio",
+    "noRooms": "No hay habitaciones disponibles en este momento.",
+    "perNight": "por noche",
+    "persons": "pers.",
+    "book": "Reservar",
+    "beds": "camas disponibles",
+    "suite": "Suite",
+    "dortoir": "Dormitorio",
+    "chambre": "Habitación"
+  }
+}

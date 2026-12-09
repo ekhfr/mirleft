@@ -1,0 +1,22 @@
+{
+  "Home": {
+    "title": "Maison d'Hôtes Mirleft",
+    "subtitle": "Écotourisme au cœur du Maroc",
+    "intro": "Énergie solaire, légumes bio du jardin et vues exceptionnelles sur les arches de Legzira.",
+    "cta": "Découvrir nos chambres",
+    "roomsTitle": "Nos Chambres",
+    "loading": "Chargement des chambres depuis l'API..."
+  },
+  "Rooms": {
+    "title": "Nos Chambres & Suites",
+    "back": "Retour à l'accueil",
+    "noRooms": "Aucune chambre disponible pour le moment.",
+    "perNight": "par nuit",
+    "persons": "pers.",
+    "book": "Réserver",
+    "beds": "lits disponibles",
+    "suite": "Suite",
+    "dortoir": "Dortoir",
+    "chambre": "Chambre"
+  }
+}

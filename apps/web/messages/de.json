@@ -1,0 +1,22 @@
+{
+  "Home": {
+    "title": "Gästehaus Mirleft",
+    "subtitle": "Ökotourismus im Herzen Marokkos",
+    "intro": "Solarenergie, Bio-Gemüse aus dem Garten und außergewöhnliche Blicke auf die Legzira-Bögen.",
+    "cta": "Unsere Zimmer entdecken",
+    "roomsTitle": "Unsere Zimmer",
+    "loading": "Zimmer werden von der API geladen..."
+  },
+  "Rooms": {
+    "title": "Unsere Zimmer & Suiten",
+    "back": "Zurück zur Startseite",
+    "noRooms": "Derzeit keine Zimmer verfügbar.",
+    "perNight": "pro Nacht",
+    "persons": "Pers.",
+    "book": "Buchen",
+    "beds": "Betten verfügbar",
+    "suite": "Suite",
+    "dortoir": "Schlafsaal",
+    "chambre": "Zimmer"
+  }
+}

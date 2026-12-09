@@ -1,0 +1,22 @@
+{
+  "Home": {
+    "title": "Mirleft Guest House",
+    "subtitle": "Ecotourism in the heart of Morocco",
+    "intro": "Solar energy, organic vegetables from the garden and exceptional views of the Legzira arches.",
+    "cta": "Discover our rooms",
+    "roomsTitle": "Our Rooms",
+    "loading": "Loading rooms from the API..."
+  },
+  "Rooms": {
+    "title": "Our Rooms & Suites",
+    "back": "Back to home",
+    "noRooms": "No rooms available at the moment.",
+    "perNight": "per night",
+    "persons": "guests",
+    "book": "Book",
+    "beds": "beds available",
+    "suite": "Suite",
+    "dortoir": "Dormitory",
+    "chambre": "Room"
+  }
+}

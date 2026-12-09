@@ -1,0 +1,85 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// --- ENUMS ---
+enum RoomType {
+  SUITE
+  CHAMBRE
+  DORTOIR
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+// --- MODÈLES ---
+
+model Room {
+  id          String   @id @default(uuid())
+  slug        String   @unique // ex: "suite-legzira", "salon-dortoir"
+  type        RoomType
+  name        Json // { "fr": "...", "de": "..." }
+  description Json
+  maxCapacity Int
+  basePrice   Decimal  @db.Decimal(10, 2)
+  isActive    Boolean  @default(true)
+  ecoFeatures Json? // ["solaire", "jardin_bio"]
+
+  beds     Bed[]
+  bookings BookingItem[]
+}
+
+// Gère les 10 lits du salon (et potentiellement d'autres dortoirs)
+model Bed {
+  id        String  @id @default(uuid())
+  roomId    String
+  room      Room    @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  bedNumber Int // 1 à 10 pour le salon
+  isActive  Boolean @default(true)
+
+  bookings BookingItem[]
+
+  @@unique([roomId, bedNumber])
+}
+
+model BookingItem {
+  id       String   @id @default(uuid())
+  roomId   String
+  room     Room     @relation(fields: [roomId], references: [id])
+  bedId    String? // Null si privatisation (chambre/salon entier), rempli si lit individuel
+  bed      Bed?     @relation(fields: [bedId], references: [id])
+  checkIn  DateTime @db.Date
+  checkOut DateTime @db.Date
+  price    Decimal  @db.Decimal(10, 2)
+}
+
+model Activity {
+  id          String  @id @default(uuid())
+  slug        String  @unique // ex: "surf", "yoga"
+  name        Json
+  description Json
+  durationMin Int
+  price       Decimal @db.Decimal(10, 2)
+  isEco       Boolean @default(false)
+  isActive    Boolean @default(true)
+}
+
+model Media {
+  id         String  @id @default(uuid())
+  filePath   String // URL Cloudinary
+  category   String // "room", "activity", "eco", "region"
+  resourceId String? // ID de la Room ou Activity liée
+  altText    Json // { "fr": "...", "de": "..." }
+  isPrimary  Boolean @default(false)
+}
