@@ -1,24 +1,25 @@
 import { Module } from '@nestjs/common';
-import { createObserveModule } from '@nestjs/observe';
+import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { PrismaModule } from './prisma/prisma.module';
+import { BookingModule } from './bookings/booking.module';
+import { MailModule } from './mail/mail.module';
 import { RoomsModule } from './rooms/rooms.module';
-
-export const { ObserveModule, ObserveInstrument } = createObserveModule();
+import { ActivitiesModule } from './activities/activities.module';
 
 @Module({
   imports: [
-    // Distributed tracing, auto-correlated logs, request/job metrics, error
-    // telemetry, alarms, and more — out of the box. Sign up at https://observe.nestjs.com,
-    // then run `npx @nestjs/observe link` to write your key pair into .env.
-    ObserveModule.forRoot({
-      appKey: process.env.OBSERVE_APP_KEY ?? 'YOUR_APP_KEY',
-      appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
-      serviceId: 'api',
+    ConfigModule.forRoot({
+      isGlobal: true,
+      // ✅ Tableau : essaie les 2 chemins selon où tu lances
+      envFilePath: ['.env', 'apps/api/.env'],
     }),
     PrismaModule,
+    BookingModule,
+    MailModule,
     RoomsModule,
+    ActivitiesModule,
   ],
   controllers: [AppController],
   providers: [AppService],

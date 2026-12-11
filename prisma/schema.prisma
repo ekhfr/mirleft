@@ -1,4 +1,5 @@
 // prisma/schema.prisma
+// Maison d'hôtes Mirleft - Schéma complet avec moteur de réservation
 
 generator client {
   provider = "prisma-client-js"
@@ -9,35 +10,87 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// --- ENUMS ---
+// ============================================================
+// ENUMS
+// ============================================================
+
 enum RoomType {
   SUITE
   CHAMBRE
   DORTOIR
+  MAISON
 }
 
 enum BookingStatus {
-  PENDING
-  CONFIRMED
-  CANCELLED
-  COMPLETED
+  PENDING      // En attente de paiement (expire après 24h)
+  CONFIRMED    // Payée et confirmée
+  CANCELLED    // Annulée
+  EXPIRED      // Non payée dans le délai
+  COMPLETED    // Séjour terminé
+  NO_SHOW      // Client non présenté
 }
 
-// --- MODÈLES ---
+enum PaymentMethod {
+  BANK_TRANSFER
+  CASH
+  CREDIT_CARD
+  CMI          // Centre Monétique Interbancaire (Maroc)
+  STRIPE
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+enum SeasonType {
+  LOW         // Basse saison
+  MEDIUM      // Moyenne saison
+  HIGH        // Haute saison
+  PEAK        // Très haute saison (vacances)
+  WEEKEND     // Week-end (vendredi/samedi)
+}
+
+enum BlockReason {
+  MAINTENANCE
+  OWNER_BOOKING
+  PRIVATE_EVENT
+  HOLIDAY
+  OTHER
+}
+
+// ============================================================
+// UNITÉS D'HÉBERGEMENT
+// ============================================================
 
 model Room {
   id          String   @id @default(uuid())
   slug        String   @unique // ex: "suite-legzira", "salon-dortoir"
   type        RoomType
-  name        Json // { "fr": "...", "de": "..." }
+  name        Json     // { "fr": "...", "de": "..." }
   description Json
   maxCapacity Int
   basePrice   Decimal  @db.Decimal(10, 2)
   isActive    Boolean  @default(true)
-  ecoFeatures Json? // ["solaire", "jardin_bio"]
+  ecoFeatures Json?    // ["solaire", "jardin_bio"]
+  amenities   Json?    // ["wifi", "climatisation", "vue_mer"]
+  photos      Json?    // [{ url, alt, isPrimary }]
+  order       Int      @default(0) // Ordre d'affichage
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
-  beds     Bed[]
-  bookings BookingItem[]
+  // Relations
+  beds            Bed[]
+  bookingItems    BookingItem[]
+  seasonalRates   SeasonalRate[]
+  blockedDates    BlockedDate[]
+  media           Media[]
+
+  @@index([type])
+  @@index([isActive])
+  @@index([slug])
 }
 
 // Gère les 10 lits du salon (et potentiellement d'autres dortoirs)
@@ -45,24 +98,190 @@ model Bed {
   id        String  @id @default(uuid())
   roomId    String
   room      Room    @relation(fields: [roomId], references: [id], onDelete: Cascade)
-  bedNumber Int // 1 à 10 pour le salon
+  bedNumber Int     // 1 à 10 pour le salon
+  label     String? // ex: "Lit près fenêtre" (optionnel)
   isActive  Boolean @default(true)
 
-  bookings BookingItem[]
+  bookingItems BookingItem[]
 
   @@unique([roomId, bedNumber])
+  @@index([roomId])
 }
 
-model BookingItem {
-  id       String   @id @default(uuid())
-  roomId   String
-  room     Room     @relation(fields: [roomId], references: [id])
-  bedId    String? // Null si privatisation (chambre/salon entier), rempli si lit individuel
-  bed      Bed?     @relation(fields: [bedId], references: [id])
-  checkIn  DateTime @db.Date
-  checkOut DateTime @db.Date
-  price    Decimal  @db.Decimal(10, 2)
+// ============================================================
+// TARIFICATION SAISONNIÈRE
+// ============================================================
+
+model SeasonalRate {
+  id        String    @id @default(uuid())
+  roomId    String
+  season    SeasonType
+  startDate DateTime  @db.Date
+  endDate   DateTime  @db.Date
+  price     Decimal   @db.Decimal(10, 2)
+  multiplier Decimal  @default(1.0) @db.Decimal(3, 2) // Multiplicateur optionnel
+  note      String?
+
+  room      Room      @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@index([roomId, startDate, endDate])
+  @@index([season])
+  @@index([roomId, season])
 }
+
+// ============================================================
+// DATES BLOQUÉES
+// ============================================================
+
+model BlockedDate {
+  id        String      @id @default(uuid())
+  roomId    String
+  date      DateTime    @db.Date
+  reason    BlockReason
+  note      String?
+  createdAt DateTime    @default(now())
+
+  room      Room        @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@unique([roomId, date])
+  @@index([roomId, date])
+}
+
+// ============================================================
+// RÉSERVATIONS (entête)
+// ============================================================
+
+model Booking {
+  id              String        @id @default(uuid())
+  reference       String        @unique // ex: "ML-2026-00123"
+  status          BookingStatus @default(PENDING)
+
+  // Dates séjour
+  checkIn         DateTime      @db.Date
+  checkOut        DateTime      @db.Date
+  nights          Int           // Calculé: checkOut - checkIn
+
+  // Client
+  guestName       String
+  guestEmail      String
+  guestPhone      String
+  guestNationality String?
+  adults          Int           @default(1)
+  children        Int           @default(0)
+  estimatedArrival DateTime?    @db.Time
+  specialRequests String?       @db.Text
+
+  // Prix
+  subtotal        Decimal       @db.Decimal(10, 2) // Total avant acompte
+  depositAmount   Decimal       @db.Decimal(10, 2) // Acompte (30% par défaut)
+  balanceAmount   Decimal       @db.Decimal(10, 2) // Reste à payer sur place
+  depositPercent  Int           @default(30)       // % d'acompte configurable
+  currency        String        @default("MAD")
+
+  // Paiement
+  paymentMethod   PaymentMethod?
+  paymentRef      String?       // ID transaction
+  paidAt          DateTime?
+  depositPaidAt   DateTime?
+
+  // Métadonnées
+  source          String?       // "website", "phone", "booking.com", etc.
+  internalNotes   String?       @db.Text
+  expiresAt       DateTime      // Expiration si PENDING (24h après création)
+  confirmedAt     DateTime?
+  cancelledAt     DateTime?
+  cancellationReason String?    @db.Text
+
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  // Relations
+  items           BookingItem[]
+  payments        Payment[]
+  activities      BookingActivity[]
+  
+ // Lien client (optionnel, pour historique)
+  guestId         String?
+  guest           Guest?    @relation(fields: [guestId], references: [id], onDelete: SetNull)
+  
+  @@index([guestId])
+  @@index([status])
+  @@index([checkIn, checkOut])
+  @@index([guestEmail])
+  @@index([expiresAt])
+  @@index([reference])
+  @@index([createdAt])
+}
+
+// Lignes de réservation (plusieurs chambres/lits dans une réservation)
+model BookingItem {
+  id          String   @id @default(uuid())
+  bookingId   String
+  roomId      String
+  bedId       String?  // Null si réservation chambre/suite entière, rempli si lit individuel
+  quantity    Int      @default(1) // Nombre de lits si dortoir
+
+  // Prix pour cette ligne
+  unitPrice   Decimal  @db.Decimal(10, 2) // Prix par nuit
+  nights      Int
+  lineTotal   Decimal  @db.Decimal(10, 2) // unitPrice × nights × quantity
+
+  booking     Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  room        Room     @relation(fields: [roomId], references: [id])
+  bed         Bed?     @relation(fields: [bedId], references: [id])
+
+  @@index([bookingId])
+  @@index([roomId])
+  @@index([bedId])
+  @@index([bookingId, roomId])
+}
+
+// Activités ajoutées à une réservation
+model BookingActivity {
+  id          String   @id @default(uuid())
+  bookingId   String
+  activityId  String
+  quantity    Int      @default(1) // Nombre de personnes
+  date        DateTime @db.Date
+  price       Decimal  @db.Decimal(10, 2) // Prix au moment de la réservation
+  lineTotal   Decimal  @db.Decimal(10, 2) // price × quantity
+
+  booking     Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  activity    Activity @relation(fields: [activityId], references: [id])
+
+  @@unique([bookingId, activityId, date])
+  @@index([bookingId])
+  @@index([activityId])
+}
+
+// ============================================================
+// PAIEMENTS
+// ============================================================
+
+model Payment {
+  id            String        @id @default(uuid())
+  bookingId     String
+  amount        Decimal       @db.Decimal(10, 2)
+  currency      String        @default("MAD")
+  method        PaymentMethod
+  status        PaymentStatus @default(PENDING)
+  transactionId String?       // ID transaction passerelle
+  receipt       String?       // URL du reçu PDF
+  note          String?
+
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  booking       Booking       @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId])
+  @@index([status])
+  @@index([transactionId])
+}
+
+// ============================================================
+// ACTIVITÉS
+// ============================================================
 
 model Activity {
   id          String  @id @default(uuid())
@@ -73,13 +292,68 @@ model Activity {
   price       Decimal @db.Decimal(10, 2)
   isEco       Boolean @default(false)
   isActive    Boolean @default(true)
+  maxParticipants Int?
+  photos      Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  bookings    BookingActivity[]
+  media       Media[]
+  
+  @@index([isActive])
+  @@index([slug])
 }
 
+// ============================================================
+// MÉDIAS (Cloudinary)
+// ============================================================
+
 model Media {
-  id         String  @id @default(uuid())
-  filePath   String // URL Cloudinary
-  category   String // "room", "activity", "eco", "region"
-  resourceId String? // ID de la Room ou Activity liée
-  altText    Json // { "fr": "...", "de": "..." }
-  isPrimary  Boolean @default(false)
+  id         String   @id @default(uuid())
+  filePath   String
+  category   String
+  resourceId String?
+  altText    Json
+  isPrimary  Boolean  @default(false)
+  order      Int      @default(0)
+  createdAt  DateTime @default(now())
+
+  // VRAIES relations FK (optionnelles)
+  roomId     String?
+  room       Room?    @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  activityId String?
+  activity   Activity? @relation(fields: [activityId], references: [id], onDelete: Cascade)
+
+  @@index([category, resourceId])
+  @@index([isPrimary])
+  @@index([roomId])
+  @@index([activityId])
+}
+
+// ============================================================
+// CLIENTS (optionnel, pour historique)
+// ============================================================
+
+model Guest {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  firstName    String
+  lastName     String
+  phone        String?
+  nationality  String?
+  passportNumber String? // Stocké uniquement si nécessaire légalement
+  dateOfBirth  DateTime? @db.Date
+  address      String?  @db.Text
+  isVip        Boolean  @default(false)
+  totalBookings Int     @default(0)
+  totalSpent   Decimal  @default(0) @db.Decimal(10, 2)
+  notes        String?  @db.Text
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  bookings     Booking[]
+
+  @@index([email])
+  @@index([isVip])
 }
