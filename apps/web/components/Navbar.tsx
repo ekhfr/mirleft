@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { translations } from '../data/translations';
 
 const LANGUAGES = [
   { code: 'fr', label: 'FR' },
@@ -14,6 +15,14 @@ export default function Navbar() {
   const pathname = usePathname();
   const currentLocale = pathname?.split('/')[1] || 'fr';
   const rest = pathname?.substring(currentLocale.length + 1) || '';
+  const t = translations.t;
+
+  const navLinks = [
+    { href: '/rooms', label: t(translations.nav.rooms, currentLocale) },
+    { href: '/activities', label: t(translations.nav.activities, currentLocale) },
+    { href: '/about', label: t(translations.nav.about, currentLocale) },
+    { href: '/contact', label: t(translations.nav.contact, currentLocale) },
+  ];
 
   return (
     <nav style={{
@@ -42,12 +51,7 @@ export default function Navbar() {
       </Link>
 
       <div style={{ display: 'flex', gap: '24px', alignItems: 'center' }}>
-        {[
-          { href: '/rooms', label: 'Chambres' },
-          { href: '/activities', label: 'Activités' },
-          { href: '/about', label: 'La Maison' },
-          { href: '/contact', label: 'Contact' },
-        ].map((link) => (
+        {navLinks.map((link) => (
           <Link
             key={link.href}
             href={`/${currentLocale}${link.href}`}
@@ -63,6 +67,24 @@ export default function Navbar() {
           </Link>
         ))}
 
+        {/* Bouton Réserver */}
+        <Link
+          href={`/${currentLocale}/rooms`}
+          style={{
+            backgroundColor: '#b45309',
+            color: 'white',
+            padding: '10px 20px',
+            borderRadius: '8px',
+            textDecoration: 'none',
+            fontWeight: 600,
+            fontSize: '14px',
+            transition: 'background 0.2s',
+          }}
+        >
+          {t(translations.nav.book, currentLocale)}
+        </Link>
+
+        {/* Sélecteur de langue */}
         <div style={{ display: 'flex', gap: '6px', marginLeft: '16px' }}>
           {LANGUAGES.map((lang) => (
             <Link

@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api-production-83809537.up.railway.app';
 
 async function getBooking(reference: string) {
   const res = await fetch(`${API_URL}/bookings`, { cache: 'no-store' });

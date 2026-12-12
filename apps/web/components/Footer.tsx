@@ -1,4 +1,20 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
+import { translations } from '../data/translations';
+
 export default function Footer() {
+  const pathname = usePathname();
+  const currentLocale = pathname?.split('/')[1] || 'fr';
+  const t = translations.t;
+
+  const ecoFeatures = [
+    { icon: '☀️', label: t(translations.footer.solarEnergy, currentLocale) },
+    { icon: '🌱', label: t(translations.footer.organicGarden, currentLocale) },
+    { icon: '💧', label: t(translations.footer.solarPump, currentLocale) },
+    { icon: '♻️', label: t(translations.footer.zeroWaste, currentLocale) },
+  ];
+
   return (
     <footer style={{
       backgroundColor: '#164e63',
@@ -15,17 +31,16 @@ export default function Footer() {
       }}>
         <div>
           <h3 style={{ fontFamily: 'Playfair Display, serif', fontSize: '20px', marginBottom: '16px', color: 'white' }}>
-            🌊 Maison Mirleft
+            {t(translations.footer.title, currentLocale)}
           </h3>
           <p style={{ fontSize: '14px', opacity: 0.85, lineHeight: 1.6 }}>
-            Maison d'hôtes éco-responsable à Mirleft, Maroc.
-            Énergie solaire, jardin bio, vue sur l'océan.
+            {t(translations.footer.description, currentLocale)}
           </p>
         </div>
 
         <div>
           <h4 style={{ fontSize: '14px', fontWeight: 600, marginBottom: '12px', textTransform: 'uppercase', color: '#d4a574' }}>
-            Contact
+            {t(translations.footer.contact, currentLocale)}
           </h4>
           <p style={{ fontSize: '14px', opacity: 0.85, lineHeight: 1.8 }}>
             📍 Mirleft, Maroc<br />
@@ -36,13 +51,12 @@ export default function Footer() {
 
         <div>
           <h4 style={{ fontSize: '14px', fontWeight: 600, marginBottom: '12px', textTransform: 'uppercase', color: '#d4a574' }}>
-            Écotourisme
+            {t(translations.footer.ecotourism, currentLocale)}
           </h4>
           <ul style={{ fontSize: '14px', opacity: 0.85, lineHeight: 1.8, listStyle: 'none' }}>
-            <li>☀️ Énergie solaire</li>
-            <li>🌱 Jardin biologique</li>
-            <li>💧 Pompe solaire</li>
-            <li>♻️ Zéro déchet</li>
+            {ecoFeatures.map((feature, i) => (
+              <li key={i}>{feature.icon} {feature.label}</li>
+            ))}
           </ul>
         </div>
       </div>
@@ -55,7 +69,7 @@ export default function Footer() {
         fontSize: '13px',
         opacity: 0.6,
       }}>
-        © 2026 Maison d'Hôtes Mirleft. Tous droits réservés.
+        © 2026 Maison d'Hôtes Mirleft. {t(translations.footer.rights, currentLocale)}
       </div>
     </footer>
   );

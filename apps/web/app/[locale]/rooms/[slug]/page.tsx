@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import RoomDetailClient from './RoomDetailClient';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api-production-83809537.up.railway.app';
 
 async function getRoom(slug: string) {
   const res = await fetch(`${API_URL}/rooms`, { cache: 'no-store' });
