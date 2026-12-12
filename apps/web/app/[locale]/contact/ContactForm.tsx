@@ -28,7 +28,7 @@ export default function ContactForm({ locale }: { locale: string }) {
       <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '60px 32px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '60px' }}>
         <div>
           <h2 style={{ fontFamily: 'Playfair Display, serif', fontSize: '28px', color: '#164e63', marginBottom: '24px' }}>{t(c.info, locale)}</h2>
-          <div style={{ marginBottom: '30px' }}><h3 style={h3Style}>{t(c.address, locale)}</h3><p style={{ color: '#4b5563', lineHeight: 1.6 }}>Maison d'Hôtes Mirleft<br />Route de Legzira, 85350<br />Mirleft, Maroc</p></div>
+          <div style={{ marginBottom: '30px' }}><h3 style={h3Style}>{t(c.address, locale)}</h3><p style={{ color: '#4b5563', lineHeight: 1.6 }}>Maison d'Hotes Mirleft<br />Route de Legzira, 85350<br />Mirleft, Maroc</p></div>
           <div style={{ marginBottom: '30px' }}><h3 style={h3Style}>{t(c.phone, locale)}</h3><p style={{ color: '#4b5563', lineHeight: 1.6 }}>+212 6 00 00 00 00</p></div>
           <div style={{ marginBottom: '30px' }}><h3 style={h3Style}>{t(c.email, locale)}</h3><p style={{ color: '#4b5563', lineHeight: 1.6 }}>contact@mirleft.com</p></div>
           <div><h3 style={h3Style}>{t(c.checkin, locale)}</h3><p style={{ color: '#4b5563', lineHeight: 1.6 }}>{t(c.checkinTime, locale)}<br />{t(c.checkoutTime, locale)}</p></div>
