@@ -20,7 +20,6 @@ export default function RoomDetailClient({ room, availability, locale }: Props) 
   const description = room.description?.[locale] || room.description?.fr || '';
   const t = translations.t;
   const f = translations.form;
-  const b = translations.buttons;
 
   return (
     <div style={{ maxWidth: '1152px', margin: '0 auto', padding: '32px 16px' }}>
@@ -35,7 +34,7 @@ export default function RoomDetailClient({ room, availability, locale }: Props) 
             <p style={{ color: '#374151', lineHeight: 1.6 }}>{description}</p>
             <div style={{ marginTop: '16px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', fontSize: '14px' }}>
               <div>👥 {t(f.capacity, locale)} : {room.maxCapacity} {t(f.pers, locale)}</div>
-              <div>💰 {t(f.from, locale)} {Number(room.basePrice)} MAD / {t(b.perNight, locale)}</div>
+              <div>💰 {t(f.from, locale)} {Number(room.basePrice)} MAD</div>
               {room.ecoFeatures && (
                 <div style={{ gridColumn: 'span 2' }}>
                   🌱 {t(f.eco, locale)} : {(room.ecoFeatures as string[]).join(', ')}

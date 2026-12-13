@@ -5,20 +5,21 @@ const API_URL = 'https://api-production-83809537.up.railway.app';
 
 async function getRoom(slug: string) {
   try {
-    const res = await fetch(`${API_URL}/rooms`, { cache: 'no-store' });
-    console.log(`[slug] slug=${slug} status=${res.status}`);
-    if (!res.ok) return null;
+    const res = await fetch(API_URL + '/rooms', { cache: 'no-store' });
+    if (!res.ok) { console.error('[getRoom] !ok', res.status); return null; }
     const rooms = await res.json();
-    return rooms.find((r: any) => r.slug === slug) || null;
+    const found = rooms.find((r: any) => r.slug === slug) || null;
+    console.log('[getRoom] slug=' + slug + ' found=' + (found ? found.slug : 'NULL'));
+    return found;
   } catch (e) {
-    console.error('[slug] EXC', e);
+    console.error('[getRoom] EXC', e);
     return null;
   }
 }
 
 async function getAvailability(roomId: string, from: string, to: string) {
   try {
-    const res = await fetch(`${API_URL}/bookings/availability?roomId=${roomId}&from=${from}&to=${to}`, { cache: 'no-store' });
+    const res = await fetch(API_URL + '/bookings/availability?roomId=' + roomId + '&from=' + from + '&to=' + to, { cache: 'no-store' });
     if (!res.ok) return [];
     const data = await res.json();
     return data.days || [];
