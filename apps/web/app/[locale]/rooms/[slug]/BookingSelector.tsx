@@ -40,7 +40,7 @@ export default function BookingSelector({ room, selectedFrom, selectedTo, locale
       adults: String(adults),
       children: String(children),
     });
-    router.push(`/${locale}/rooms/${room.slug}/book?${params.toString()}`);
+    router.push('/' + locale + '/rooms/' + room.slug + '/book?' + params.toString());
   };
 
   return (

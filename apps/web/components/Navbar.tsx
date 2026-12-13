@@ -36,7 +36,7 @@ export default function Navbar() {
       top: 0,
       zIndex: 100,
     }}>
-      <Link href={`/${currentLocale}`} style={{
+      <Link href={'/' + currentLocale} style={{
         fontFamily: 'Playfair Display, serif',
         fontSize: '24px',
         fontWeight: 700,
@@ -53,7 +53,7 @@ export default function Navbar() {
         {navLinks.map((link) => (
           <Link
             key={link.href}
-            href={`/${currentLocale}${link.href}`}
+            href={'/' + currentLocale + link.href}
             style={{ color: '#164e63', textDecoration: 'none', fontWeight: 500, fontSize: '15px', transition: 'color 0.2s' }}
           >
             {link.label}
@@ -61,7 +61,7 @@ export default function Navbar() {
         ))}
 
         <Link
-          href={`/${currentLocale}/rooms`}
+          href={'/' + currentLocale + '/rooms'}
           style={{ backgroundColor: '#b45309', color: 'white', padding: '10px 20px', borderRadius: '8px', textDecoration: 'none', fontWeight: 600, fontSize: '14px' }}
         >
           {t(translations.nav.book, currentLocale)}
@@ -71,7 +71,7 @@ export default function Navbar() {
           {LANGUAGES.map((lang) => (
             <Link
               key={lang.code}
-              href={`/${lang.code}${rest}`}
+              href={'/' + lang.code + rest}
               style={{
                 padding: '6px 10px',
                 borderRadius: '4px',

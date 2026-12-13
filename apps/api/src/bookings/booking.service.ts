@@ -11,7 +11,10 @@ import { MailService } from '../mail/mail.service';
 
 @Injectable()
 export class BookingService {
-  constructor(private prisma: PrismaService, private mailService: MailService) {}
+  constructor(
+    private prisma: PrismaService,
+    private mailService: MailService,
+  ) {}
 
   async createBooking(dto: CreateBookingDto) {
     const checkIn = new Date(dto.checkIn);
@@ -20,19 +23,18 @@ export class BookingService {
     today.setHours(0, 0, 0, 0);
 
     if (checkIn >= checkOut) {
-      throw new BadRequestException('checkOut doit être après checkIn');
+      throw new BadRequestException('checkOut doit etre apres checkIn');
     }
     if (checkIn < today) {
-      throw new BadRequestException('checkIn ne peut pas être dans le passé');
+      throw new BadRequestException('checkIn ne peut pas etre dans le passe');
     }
     if (!dto.items || dto.items.length === 0) {
-      throw new BadRequestException('Aucune unité à réserver');
+      throw new BadRequestException('Aucune unite a reserver');
     }
 
     const nights = Math.round(
       (checkOut.getTime() - checkIn.getTime()) / 86400000,
     );
-
     const roomIds = [...new Set(dto.items.map((i) => i.roomId))].sort();
 
     return this.prisma.$transaction(async (tx) => {
@@ -58,11 +60,10 @@ export class BookingService {
         if (bedId) {
           conflictWhere.OR = [{ bedId }, { bedId: null }];
         }
+
         const conflicts = await tx.bookingItem.count({ where: conflictWhere });
         if (conflicts > 0) {
-          throw new ConflictException(
-            `Indisponible pour ces dates (déjà réservée)`,
-          );
+          throw new ConflictException('Indisponible pour ces dates (deja reservee)');
         }
 
         const blocked = await tx.blockedDate.findMany({
@@ -70,9 +71,7 @@ export class BookingService {
           select: { date: true },
         });
         if (blocked.length > 0) {
-          throw new ConflictException(
-            `Indisponible (dates bloquées : maintenance/propriétaire)`,
-          );
+          throw new ConflictException('Indisponible (dates bloquees : maintenance/proprietaire)');
         }
 
         const room = await tx.room.findUnique({
@@ -97,6 +96,7 @@ export class BookingService {
             }
           }
         }
+
         let lineSum = 0;
         for (let d = new Date(checkIn); d < checkOut; d.setDate(d.getDate() + 1)) {
           const key = d.toISOString().slice(0, 10);
@@ -145,9 +145,7 @@ export class BookingService {
           guestNationality: dto.guestNationality ?? null,
           adults: dto.adults ?? 1,
           children: dto.children ?? 0,
-          estimatedArrival: dto.estimatedArrival
-            ? new Date(dto.estimatedArrival)
-            : null,
+          estimatedArrival: dto.estimatedArrival ? new Date(dto.estimatedArrival) : null,
           specialRequests: dto.specialRequests ?? null,
           subtotal,
           depositAmount,
@@ -159,13 +157,12 @@ export class BookingService {
         },
         include: { items: { include: { room: true, bed: true } } },
       });
-	  
- // Envoi de l'email (on ne bloque pas la réponse si l'email échoue)
-    const roomName = (booking.items?.[0]?.room?.name as any)?.fr || 'Chambre';
-this.mailService.sendBookingConfirmation(booking, roomName).catch(err => {
-      console.error('Erreur envoi email confirmation:', err);
-    });
-	
+
+      const roomName = (booking.items?.[0]?.room?.name as any)?.fr || 'Chambre';
+      this.mailService.sendBookingConfirmation(booking, roomName).catch(err => {
+        console.error('Erreur envoi email confirmation:', err);
+      });
+
       return booking;
     });
   }
@@ -199,6 +196,7 @@ this.mailService.sendBookingConfirmation(booking, roomName).catch(err => {
 
     const blockedSet = new Set(blocked.map((b) => b.date.toISOString().slice(0, 10)));
     const days: any[] = [];
+
     for (let d = new Date(checkIn); d < checkOut; d.setDate(d.getDate() + 1)) {
       const key = d.toISOString().slice(0, 10);
       const dayBookings = bookings.filter((b) => {
@@ -206,10 +204,9 @@ this.mailService.sendBookingConfirmation(booking, roomName).catch(err => {
         const bo = new Date(b.booking.checkOut);
         return bi <= d && bo > d;
       });
+
       const isBlocked = blockedSet.has(key);
-      const takenBeds = dayBookings
-        .filter((b) => b.bedId)
-        .map((b) => b.bedId);
+      const takenBeds = dayBookings.filter((b) => b.bedId).map((b) => b.bedId);
       const wholeRoomTaken = dayBookings.some((b) => !b.bedId);
 
       days.push({
@@ -224,6 +221,7 @@ this.mailService.sendBookingConfirmation(booking, roomName).catch(err => {
           : null,
       });
     }
+
     return { roomId, slug: room.slug, type: room.type, days };
   }
 
@@ -247,13 +245,13 @@ this.mailService.sendBookingConfirmation(booking, roomName).catch(err => {
 
   async cancel(id: string, reason?: string) {
     const booking = await this.findOne(id);
-    if (!booking) throw new NotFoundException('Réservation introuvable');
+    if (!booking) throw new NotFoundException('Reservation introuvable');
     return this.prisma.booking.update({
       where: { id },
       data: {
         status: 'CANCELLED',
         cancelledAt: new Date(),
-        cancellationReason: reason ?? 'Annulé par le client',
+        cancellationReason: reason ?? 'Annule par le client',
       },
     });
   }
@@ -264,6 +262,6 @@ this.mailService.sendBookingConfirmation(booking, roomName).catch(err => {
     const mm = String(now.getMonth() + 1).padStart(2, '0');
     const dd = String(now.getDate()).padStart(2, '0');
     const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
-    return `ML-${yy}${mm}${dd}-${rand}`;
+    return 'ML-' + yy + mm + dd + '-' + rand;
   }
 }

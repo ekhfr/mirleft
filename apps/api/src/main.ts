@@ -4,20 +4,24 @@ import { AppModule } from './app.module';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  // ✅ CORS : autoriser Vercel + localhost
+  const corsOrigins = process.env.CORS_ORIGIN
+    ? process.env.CORS_ORIGIN.split(',')
+    : [
+        'http://localhost:3000',
+        'https://mirleft-jdud-b53n5xdd6-none-9889.vercel.app',
+        'https://www.mirleft.com',
+        'https://mirleft.com',
+      ];
+
   app.enableCors({
-    origin: [
-      'http://localhost:3000',
-      'https://mirleft.vercel.app',     // ← on mettra la vraie URL Vercel après
-      'https://www.mirleft.com',
-    ],
+    origin: corsOrigins,
     methods: ['GET', 'POST', 'PATCH', 'DELETE'],
     credentials: true,
   });
 
-  // ✅ PORT dynamique (Railway injecte process.env.PORT)
   const port = process.env.PORT || 3001;
   await app.listen(port);
-  console.log(`🚀 API running on port ${port}`);
+  console.log('API running on port ' + port);
+  console.log('CORS origins:', corsOrigins);
 }
 bootstrap();

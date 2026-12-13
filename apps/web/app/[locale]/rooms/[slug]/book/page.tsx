@@ -1,13 +1,17 @@
 import { notFound } from 'next/navigation';
 import BookingForm from './BookingForm';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api-production-83809537.up.railway.app';
+const API_URL = 'https://api-production-83809537.up.railway.app';
 
 async function getRoom(slug: string) {
-  const res = await fetch(`${API_URL}/rooms`, { cache: 'no-store' });
-  if (!res.ok) return null;
-  const rooms = await res.json();
-  return rooms.find((r: any) => r.slug === slug) || null;
+  try {
+    const res = await fetch(API_URL + '/rooms', { cache: 'no-store' });
+    if (!res.ok) return null;
+    const rooms = await res.json();
+    return rooms.find((r: any) => r.slug === slug) || null;
+  } catch {
+    return null;
+  }
 }
 
 export default async function BookPage({
@@ -21,7 +25,6 @@ export default async function BookPage({
   const sp = await searchParams;
   const room = await getRoom(slug);
   if (!room) notFound();
-
   return (
     <BookingForm
       room={room}

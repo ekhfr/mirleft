@@ -54,7 +54,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <p style={{ fontSize: '20px', maxWidth: '600px', margin: '0 auto 32px', textShadow: '1px 1px 8px rgba(0,0,0,0.7)', lineHeight: 1.5 }}>
             {t(translations.home.subtitle, locale)}
           </p>
-          <Link href={`/${locale}/rooms`} style={{ display: 'inline-block', padding: '16px 36px', backgroundColor: '#b45309', color: 'white', borderRadius: '8px', textDecoration: 'none', fontWeight: 600, fontSize: '16px', boxShadow: '0 4px 16px rgba(180,83,9,0.4)' }}>
+          <Link href={'/' + locale + '/rooms'} style={{ display: 'inline-block', padding: '16px 36px', backgroundColor: '#b45309', color: 'white', borderRadius: '8px', textDecoration: 'none', fontWeight: 600, fontSize: '16px', boxShadow: '0 4px 16px rgba(180,83,9,0.4)' }}>
             {t(translations.buttons.discoverRooms, locale)} →
           </Link>
         </div>
@@ -69,7 +69,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '24px', marginTop: '48px' }}>
           {ecoFeatures.map((item) => (
-            <div key={item.title} style={{ padding: '24px', backgroundColor: 'white', borderRadius: '12px', boxShadow: '0 2px 8px rgba(22,78,99,0.06)', borderTop: `3px solid ${item.color}` }}>
+            <div key={item.title} style={{ padding: '24px', backgroundColor: 'white', borderRadius: '12px', boxShadow: '0 2px 8px rgba(22,78,99,0.06)', borderTop: '3px solid ' + item.color }}>
               <div style={{ fontSize: '32px', marginBottom: '8px' }}>{item.icon}</div>
               <h3 style={{ fontSize: '16px', fontWeight: 600, marginBottom: '4px', color: item.color }}>{item.title}</h3>
               <p style={{ fontSize: '14px', color: '#6b7280' }}>{item.desc}</p>
@@ -88,7 +88,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               const name = room.name?.[locale] || room.name?.fr || room.slug;
               const desc = room.description?.[locale] || room.description?.fr || '';
               return (
-                <Link key={room.id} href={`/${locale}/rooms/${room.slug}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+                <Link key={room.id} href={'/' + locale + '/rooms/' + room.slug} style={{ textDecoration: 'none', color: 'inherit' }}>
                   <div style={{ backgroundColor: 'white', borderRadius: '16px', overflow: 'hidden', boxShadow: '0 4px 12px rgba(22,78,99,0.08)', height: '100%', display: 'flex', flexDirection: 'column', border: '1px solid #e5e7eb' }}>
                     <div style={{ height: '180px', background: 'linear-gradient(135deg, #164e63 0%, #0e7490 50%, #d4a574 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: '48px' }}>
                       🏡
@@ -113,7 +113,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             })}
           </div>
           <div style={{ textAlign: 'center', marginTop: '48px' }}>
-            <Link href={`/${locale}/rooms`} style={{ display: 'inline-block', padding: '14px 32px', backgroundColor: '#164e63', color: 'white', borderRadius: '8px', textDecoration: 'none', fontWeight: 600 }}>
+            <Link href={'/' + locale + '/rooms'} style={{ display: 'inline-block', padding: '14px 32px', backgroundColor: '#164e63', color: 'white', borderRadius: '8px', textDecoration: 'none', fontWeight: 600 }}>
               {t(translations.buttons.seeAllRooms, locale)} →
             </Link>
           </div>
