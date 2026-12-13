@@ -1,5 +1,4 @@
 'use client';
-
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { translations } from '../data/translations';
@@ -55,36 +54,19 @@ export default function Navbar() {
           <Link
             key={link.href}
             href={`/${currentLocale}${link.href}`}
-            style={{
-              color: '#164e63',
-              textDecoration: 'none',
-              fontWeight: 500,
-              fontSize: '15px',
-              transition: 'color 0.2s',
-            }}
+            style={{ color: '#164e63', textDecoration: 'none', fontWeight: 500, fontSize: '15px', transition: 'color 0.2s' }}
           >
             {link.label}
           </Link>
         ))}
 
-        {/* Bouton Réserver */}
         <Link
           href={`/${currentLocale}/rooms`}
-          style={{
-            backgroundColor: '#b45309',
-            color: 'white',
-            padding: '10px 20px',
-            borderRadius: '8px',
-            textDecoration: 'none',
-            fontWeight: 600,
-            fontSize: '14px',
-            transition: 'background 0.2s',
-          }}
+          style={{ backgroundColor: '#b45309', color: 'white', padding: '10px 20px', borderRadius: '8px', textDecoration: 'none', fontWeight: 600, fontSize: '14px' }}
         >
           {t(translations.nav.book, currentLocale)}
         </Link>
 
-        {/* Sélecteur de langue */}
         <div style={{ display: 'flex', gap: '6px', marginLeft: '16px' }}>
           {LANGUAGES.map((lang) => (
             <Link

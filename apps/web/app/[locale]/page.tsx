@@ -1,12 +1,12 @@
 import Link from 'next/link';
 import { translations } from '../../data/translations';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+const API_URL = 'https://api-production-83809537.up.railway.app';
 const t = translations.t;
 
 async function getRooms() {
   try {
-    const res = await fetch(`${API_URL}/rooms`, { cache: 'no-store' });
+    const res = await fetch(API_URL + '/rooms', { cache: 'no-store' });
     if (!res.ok) return [];
     const rooms = await res.json();
     return rooms.filter((r: any) => r.isActive).slice(0, 4);

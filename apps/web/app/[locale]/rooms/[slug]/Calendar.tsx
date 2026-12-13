@@ -1,5 +1,4 @@
 'use client';
-
 import { useState, useMemo } from 'react';
 
 interface DayStatus {
@@ -13,9 +12,23 @@ interface CalendarProps {
   onSelectRange: (from: string | null, to: string | null) => void;
   selectedFrom: string | null;
   selectedTo: string | null;
+  locale?: string;
 }
 
-// ✅ Fonction qui formate une date en local (YYYY-MM-DD), SANS fuseau UTC
+const DAY_LABELS: Record<string, string[]> = {
+  fr: ['L', 'M', 'M', 'J', 'V', 'S', 'D'],
+  en: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
+  es: ['L', 'M', 'X', 'J', 'V', 'S', 'D'],
+  de: ['M', 'D', 'M', 'D', 'F', 'S', 'S'],
+};
+
+const LEGEND: Record<string, { free: string; occupied: string; blocked: string }> = {
+  fr: { free: 'Libre', occupied: 'Occupe', blocked: 'Bloque' },
+  en: { free: 'Free', occupied: 'Occupied', blocked: 'Blocked' },
+  es: { free: 'Libre', occupied: 'Ocupado', blocked: 'Bloqueado' },
+  de: { free: 'Frei', occupied: 'Belegt', blocked: 'Gesperrt' },
+};
+
 function formatDateKey(d: Date): string {
   const year = d.getFullYear();
   const month = String(d.getMonth() + 1).padStart(2, '0');
@@ -28,6 +41,7 @@ export default function Calendar({
   onSelectRange,
   selectedFrom,
   selectedTo,
+  locale = 'fr',
 }: CalendarProps) {
   const [currentMonth, setCurrentMonth] = useState(() => {
     const d = new Date();
@@ -60,7 +74,6 @@ export default function Calendar({
   const handleDayClick = (key: string) => {
     const status = statusMap.get(key)?.status;
     if (status !== 'free') return;
-
     if (!selectedFrom || (selectedFrom && selectedTo)) {
       onSelectRange(key, null);
     } else {
@@ -87,7 +100,10 @@ export default function Calendar({
     return { backgroundColor: 'white', border: '1px solid #e5e7eb', cursor: 'pointer' };
   };
 
-  const monthLabel = currentMonth.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+  const localeCode = locale === 'fr' ? 'fr-FR' : locale === 'en' ? 'en-US' : locale === 'es' ? 'es-ES' : 'de-DE';
+  const monthLabel = currentMonth.toLocaleDateString(localeCode, { month: 'long', year: 'numeric' });
+  const dayLabels = DAY_LABELS[locale] || DAY_LABELS.fr;
+  const legend = LEGEND[locale] || LEGEND.fr;
 
   return (
     <div style={{ backgroundColor: 'white', borderRadius: '8px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)', padding: '16px' }}>
@@ -96,13 +112,11 @@ export default function Calendar({
         <h3 style={{ fontSize: '18px', fontWeight: 600, textTransform: 'capitalize', margin: 0 }}>{monthLabel}</h3>
         <button type="button" onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1))} style={{ padding: '4px 12px', backgroundColor: '#e5e7eb', borderRadius: '4px', border: 'none', cursor: 'pointer' }}>→</button>
       </div>
-
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '4px', marginBottom: '8px' }}>
-        {['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d, i) => (
+        {dayLabels.map((d, i) => (
           <div key={i} style={{ textAlign: 'center', fontSize: '12px', fontWeight: 600, color: '#6b7280', padding: '4px 0' }}>{d}</div>
         ))}
       </div>
-
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '4px' }}>
         {Array.from({ length: firstDayOfWeek }).map((_, i) => (<div key={`empty-${i}`} style={{ height: '40px' }} />))}
         {daysInMonth.map(({ date, key }) => {
@@ -114,11 +128,10 @@ export default function Calendar({
           );
         })}
       </div>
-
       <div style={{ display: 'flex', gap: '16px', marginTop: '16px', fontSize: '12px' }}>
-        <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><div style={{ width: '12px', height: '12px', backgroundColor: '#bbf7d0', borderRadius: '2px' }}></div>Libre</span>
-        <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><div style={{ width: '12px', height: '12px', backgroundColor: '#fecaca', borderRadius: '2px' }}></div>Occupé</span>
-        <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><div style={{ width: '12px', height: '12px', backgroundColor: '#d1d5db', borderRadius: '2px' }}></div>Bloqué</span>
+        <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><div style={{ width: '12px', height: '12px', backgroundColor: '#bbf7d0', borderRadius: '2px' }}></div>{legend.free}</span>
+        <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><div style={{ width: '12px', height: '12px', backgroundColor: '#fecaca', borderRadius: '2px' }}></div>{legend.occupied}</span>
+        <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}><div style={{ width: '12px', height: '12px', backgroundColor: '#d1d5db', borderRadius: '2px' }}></div>{legend.blocked}</span>
       </div>
     </div>
   );
