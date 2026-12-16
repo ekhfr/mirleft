@@ -2,7 +2,7 @@
   "Home": {
     "title": "Mirleft Guest House",
     "subtitle": "Ecotourism in the heart of Morocco",
-    "intro": "Solar energy, organic vegetables from the garden and exceptional views of the Legzira arches.",
+    "intro": "Solar energy, organic garden vegetables and exceptional views of the Legzira arches.",
     "cta": "Discover our rooms",
     "roomsTitle": "Our Rooms",
     "loading": "Loading rooms from the API..."
@@ -12,28 +12,29 @@
     "back": "Back to home",
     "noRooms": "No rooms available at the moment.",
     "perNight": "per night",
-    "persons": "guests",
+    "persons": "pers.",
     "book": "Book",
     "beds": "beds available",
     "suite": "Suite",
     "dortoir": "Dormitory",
     "chambre": "Room"
-  }
+  },
   "Booking": {
-  "title": "Booking Confirmed!",
-  "subtitle": "Your request has been created. It expires in 24h if the deposit is not paid.",
-  "reference": "Your reference",
-  "room": "Room",
-  "status": "Status",
-  "arrival": "Check-in",
-  "departure": "Check-out",
-  "nights": "Nights",
-  "total": "Total",
-  "deposit": "Deposit",
-  "balance": "Balance to pay on-site",
-  "nextStep": "Next step: Pay the deposit of {amount} MAD to confirm your stay.",
-  "pending": "PENDING",
-  "confirmed": "CONFIRMED",
-  "cancelled": "CANCELLED"
-}
+    "title": "Booking Confirmed!",
+    "subtitle": "Your request has been created. It expires in 24h if the deposit is not paid.",
+    "reference": "Your reference",
+    "room": "Room",
+    "status": "Status",
+    "arrival": "Check-in",
+    "departure": "Check-out",
+    "nights": "Nights",
+    "total": "Total",
+    "deposit": "Deposit",
+    "balance": "Balance to pay on-site",
+    "nextStep": "Next step: Pay the deposit of {amount} MAD to confirm your stay.",
+    "status_pending": "PENDING",
+    "status_confirmed": "CONFIRMED",
+    "status_cancelled": "CANCELLED",
+    "backHome": "Back to home"
+  }
 }
