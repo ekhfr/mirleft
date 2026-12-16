@@ -19,4 +19,21 @@
     "dortoir": "Dortoir",
     "chambre": "Chambre"
   }
+  "Booking": {
+  "title": "Réservation enregistrée !",
+  "subtitle": "Votre demande a été créée. Elle expire dans 24h si l'acompte n'est pas payé.",
+  "reference": "Votre référence",
+  "room": "Chambre",
+  "status": "Statut",
+  "arrival": "Arrivée",
+  "departure": "Départ",
+  "nights": "Nuits",
+  "total": "Total",
+  "deposit": "Acompte",
+  "balance": "Reste à payer sur place",
+  "nextStep": "Prochaine étape : Payez l'acompte de {amount} MAD pour confirmer définitivement votre séjour.",
+  "pending": "EN ATTENTE",
+  "confirmed": "CONFIRMÉE",
+  "cancelled": "ANNULÉE"
+}
 }

@@ -19,4 +19,21 @@
     "dortoir": "Dormitory",
     "chambre": "Room"
   }
+  "Booking": {
+  "title": "Booking Confirmed!",
+  "subtitle": "Your request has been created. It expires in 24h if the deposit is not paid.",
+  "reference": "Your reference",
+  "room": "Room",
+  "status": "Status",
+  "arrival": "Check-in",
+  "departure": "Check-out",
+  "nights": "Nights",
+  "total": "Total",
+  "deposit": "Deposit",
+  "balance": "Balance to pay on-site",
+  "nextStep": "Next step: Pay the deposit of {amount} MAD to confirm your stay.",
+  "pending": "PENDING",
+  "confirmed": "CONFIRMED",
+  "cancelled": "CANCELLED"
+}
 }

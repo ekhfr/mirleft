@@ -19,4 +19,21 @@
     "dortoir": "Schlafsaal",
     "chambre": "Zimmer"
   }
+  "Booking": {
+  "title": "Buchung bestätigt!",
+  "subtitle": "Ihre Anfrage wurde erstellt. Sie läuft in 24h ab, wenn die Anzahlung nicht geleistet wird.",
+  "reference": "Ihre Referenz",
+  "room": "Zimmer",
+  "status": "Status",
+  "arrival": "Ankunft",
+  "departure": "Abreise",
+  "nights": "Nächte",
+  "total": "Gesamt",
+  "deposit": "Anzahlung",
+  "balance": "Vor Ort zu zahlen",
+  "nextStep": "Nächster Schritt: Zahlen Sie die Anzahlung von {amount} MAD, um Ihren Aufenthalt endgültig zu bestätigen.",
+  "pending": "AUSSTEHEND",
+  "confirmed": "BESTÄTIGT",
+  "cancelled": "STORNIERT"
+}
 }

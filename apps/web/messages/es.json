@@ -19,4 +19,21 @@
     "dortoir": "Dormitorio",
     "chambre": "Habitación"
   }
+  "Booking": {
+  "title": "¡Reserva confirmada!",
+  "subtitle": "Su solicitud ha sido creada. Expira en 24h si no se paga el anticipo.",
+  "reference": "Su referencia",
+  "room": "Habitación",
+  "status": "Estado",
+  "arrival": "Llegada",
+  "departure": "Salida",
+  "nights": "Noches",
+  "total": "Total",
+  "deposit": "Anticipo",
+  "balance": "Restante a pagar en el sitio",
+  "nextStep": "Próximo paso: Pague el anticipo de {amount} MAD para confirmar su estancia.",
+  "pending": "PENDIENTE",
+  "confirmed": "CONFIRMADA",
+  "cancelled": "CANCELADA"
+}
 }
