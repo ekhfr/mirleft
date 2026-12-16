@@ -15,10 +15,8 @@ export default async function ConfirmPage({ params }: { params: Promise<{ locale
   const t = await getTranslations('Booking');
   const booking = await getBooking(reference);
   if (!booking) notFound();
-
   const roomName = (booking.items?.[0]?.room?.name as any)?.[locale] || (booking.items?.[0]?.room?.name as any)?.fr || '—';
   const dateLocale = locale === 'de' ? 'de-DE' : locale === 'es' ? 'es-ES' : locale === 'en' ? 'en-US' : 'fr-FR';
-
   return (
     <div style={{ maxWidth: '600px', margin: '0 auto', padding: '40px 24px', textAlign: 'center' }}>
       <div style={{ fontSize: '64px', marginBottom: '16px' }}>✅</div>
