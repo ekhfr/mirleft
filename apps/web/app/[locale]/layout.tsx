@@ -1,27 +1,30 @@
-import { getTranslations } from 'next-intl/server';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
-import { notFound } from 'next/navigation';
-import { Providers } from './providers';
 import WhatsAppButton from '@/components/WhatsAppButton';
 
 export default async function LocaleLayout({
   children,
-  params: { locale }
+  params
 }: {
   children: React.ReactNode;
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }) {
+  const { locale } = await params;
+
+  if (!['fr', 'en', 'es', 'de'].includes(locale)) {
+    notFound();
+  }
+
   const messages = await getMessages();
 
   return (
     <html lang={locale}>
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <Providers>
-            {children}
-            <WhatsAppButton />
-          </Providers>
+          {children}
+          <WhatsAppButton />
         </NextIntlClientProvider>
       </body>
     </html>
