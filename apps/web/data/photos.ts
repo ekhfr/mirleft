@@ -1,4 +1,4 @@
-// Remplace les URLs par tes vraies URLs Cloudinary
+// URLs Cloudinary pour les photos du site Mirleft
 
 export const roomPhotos: Record<string, string[]> = {
   'suite-legzira': [
@@ -14,13 +14,13 @@ export const roomPhotos: Record<string, string[]> = {
   'suite-imin-torga': [
     'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/suite-imin-torga/1.jpg',
     'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/suite-imin-torga/2.jpg',
-    'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/suite-imin-torga/3.jpg','https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/suite-imin-torga/3.jpg',
+    'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/suite-imin-torga/3.jpg',
   ],
   'suite-tiznit': [
     'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/v1796994366/photo.jpg',
     'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/v1796994542/photo3.jpg',
     'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/v1796994464/photo2.jpg',
-	'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/v1796994541/photo4.jpg',
+    'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/v1796994541/photo4.jpg',
   ],
   'suite-sidi-ifni': [
     'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/suite-sidi-ifni/1.jpg',
@@ -55,7 +55,7 @@ export const roomPhotos: Record<string, string[]> = {
 };
 
 export const commonPhotos: string[] = [
-  'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/common/facade.jpg',
+  'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_1200/v1797600096/facade.jpg',
   'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/common/jardin.jpg',
   'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/common/terrasse.jpg',
   'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/common/vue-ocean.jpg',
