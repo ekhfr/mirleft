@@ -49,12 +49,11 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
     },
   ];
 
-  // Galerie panoramique : toutes les photos communes
   const galleryPhotos = [
     { src: commonPhotos[0] || '', alt: { fr: 'Façade de la maison', en: 'House facade', es: 'Fachada de la casa', de: 'Hausfassade' } },
     { src: commonPhotos[1] || '', alt: { fr: 'Notre jardin biologique', en: 'Our organic garden', es: 'Nuestro jardín orgánico', de: 'Unser biologischer Garten' } },
     { src: commonPhotos[2] || '', alt: { fr: 'La terrasse', en: 'The terrace', es: 'La terraza', de: 'Die Terrasse' } },
-    { src: commonPhotos[3] || '', alt: { fr: 'Vue sur l\'océan', en: 'Ocean view', es: 'Vista al océano', de: 'Blick auf den Ozean' } },
+    { src: commonPhotos[3] || '', alt: { fr: "Vue sur l'océan", en: 'Ocean view', es: 'Vista al océano', de: 'Blick auf den Ozean' } },
     { src: commonPhotos[4] || '', alt: { fr: 'Salle de petit-déjeuner', en: 'Breakfast room', es: 'Sala de desayuno', de: 'Frühstücksraum' } },
   ];
 
@@ -67,6 +66,12 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
   return (
     <div style={{ backgroundColor: '#faf5eb', minHeight: '100vh' }}>
+      {/* Styles CSS pour le hover (pas de JS ici) */}
+      <style>{`
+        .gallery-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; display: block; }
+        .gallery-card:hover .gallery-img { transform: scale(1.05); }
+      `}</style>
+
       {/* Hero */}
       <div style={{ backgroundColor: '#164e63', color: 'white', padding: '60px 32px', textAlign: 'center' }}>
         <h1 style={{ fontFamily: 'Playfair Display, serif', fontSize: '48px', marginBottom: '16px' }}>
@@ -77,7 +82,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </p>
       </div>
 
-      {/* Section Entre Terre et Mer */}
+      {/* Entre Terre et Mer */}
       <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '60px 32px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '40px', alignItems: 'center' }}>
         <div>
           <h2 style={{ fontFamily: 'Playfair Display, serif', fontSize: '32px', color: '#164e63', marginBottom: '20px' }}>
@@ -98,34 +103,23 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </div>
       </div>
 
-      {/* 🆕 GALERIE PANORAMIQUE - Toutes les photos de la maison */}
+      {/* Galerie panoramique */}
       <div style={{ backgroundColor: 'white', padding: '60px 32px' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <h2 style={{ fontFamily: 'Playfair Display, serif', fontSize: '32px', color: '#164e63', textAlign: 'center', marginBottom: '40px' }}>
             {t(galleryTitle, locale)}
           </h2>
-          
-          {/* Photo principale (facade) en pleine largeur */}
-          <div style={{ borderRadius: '16px', overflow: 'hidden', height: '400px', marginBottom: '24px', boxShadow: '0 10px 30px rgba(0,0,0,0.15)' }}>
-            <img 
-              src={galleryPhotos[0].src} 
-              alt={t(galleryPhotos[0].alt, locale)} 
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
-            />
+
+          {/* Photo principale */}
+          <div className="gallery-card" style={{ borderRadius: '16px', overflow: 'hidden', height: '400px', marginBottom: '24px', boxShadow: '0 10px 30px rgba(0,0,0,0.15)' }}>
+            <img className="gallery-img" src={galleryPhotos[0].src} alt={t(galleryPhotos[0].alt, locale)} />
           </div>
 
-          {/* Grille 2x2 pour les 4 autres photos */}
+          {/* Grille 4 photos */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
             {galleryPhotos.slice(1).map((photo, i) => (
-              <div key={i} style={{ borderRadius: '12px', overflow: 'hidden', height: '250px', boxShadow: '0 4px 12px rgba(0,0,0,0.1)', position: 'relative' }}>
-                <img 
-                  src={photo.src} 
-                  alt={t(photo.alt, locale)} 
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.3s ease' }}
-                  onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.05)')}
-                  onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
-                />
-                {/* Caption au survol */}
+              <div key={i} className="gallery-card" style={{ borderRadius: '12px', overflow: 'hidden', height: '250px', boxShadow: '0 4px 12px rgba(0,0,0,0.1)', position: 'relative' }}>
+                <img className="gallery-img" src={photo.src} alt={t(photo.alt, locale)} />
                 <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'linear-gradient(transparent, rgba(0,0,0,0.7))', padding: '16px', color: 'white' }}>
                   <p style={{ margin: 0, fontSize: '14px', fontWeight: 500 }}>{t(photo.alt, locale)}</p>
                 </div>
