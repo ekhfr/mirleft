@@ -64,7 +64,7 @@ export const commonPhotos: string[] = [
 
 export const activityPhotos: Record<string, string> = {
   'arches-legzira': 'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/activities/legzira.jpg',
-  'surf-mirleft': 'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/activities/surf.jpg',
+  'surf-mirleft': 'https://res.cloudinary.com/mnwkp4jx/image/upload/v1797748919/surf.jpg',
   'rando-atlas': 'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/activities/rando.jpg',
   'kayak-souss': 'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/activities/kayak.jpg',
 };
