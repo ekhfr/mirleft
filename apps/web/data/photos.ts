@@ -60,7 +60,6 @@ export const commonPhotos: string[] = [
   'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/common/jardin.jpg',
   'https://res.cloudinary.com/mnwkp4jx/image/upload/v1796997350/1.jpg',
   'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/common/terrasse.jpg',
-
 ];
 
 export const activityPhotos: Record<string, string> = {
