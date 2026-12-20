@@ -58,7 +58,7 @@ export const commonPhotos: string[] = [
   'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_1200/v1797600096/facade.jpg',
   'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/common/jardin.jpg',
   'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/common/terrasse.jpg',
-  'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/common/vue-ocean.jpg',
+  'https://res.cloudinary.com/mnwkp4jx/image/upload/v1796997350/1.jpg',
   'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/common/salle-petit-dej.jpg',
 ];
 
