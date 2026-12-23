@@ -57,8 +57,8 @@ export const roomPhotos: Record<string, string[]> = {
 export const commonPhotos: string[] = [
   'https://res.cloudinary.com/mnwkp4jx/image/upload/v1797769904/maison.jpg',
   'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061668/jardin.jpg',
-  'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_1200/v1797600096/facade.jpg',
   'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061942/terrasse5.jpg',
+  'https://res.cloudinary.com/mnwkp4jx/image/upload/v1796997350/1.jpg',
   'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061741/maison1.jpg',
 ];
 
