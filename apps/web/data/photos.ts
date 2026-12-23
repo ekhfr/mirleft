@@ -2,9 +2,10 @@
 
 export const roomPhotos: Record<string, string[]> = {
   'suite-legzira': [
-    'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/suite-legzira/1.jpg',
-    'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/suite-legzira/2.jpg',
-    'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/suite-legzira/3.jpg',
+    'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061898/suite.jpg',
+    'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061759/patio2.jpg',
+    'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061741/maison1.jpg',
+	'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061748/ouest1.jpg',
   ],
   'suite-aglou': [
     'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/suite-aglou/1.jpg',
