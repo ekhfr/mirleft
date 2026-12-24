@@ -2,10 +2,9 @@
 
 export const roomPhotos: Record<string, string[]> = {
   'suite-legzira': [
-    'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061898/suite.jpg',
-    'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061759/patio2.jpg',
+    'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061922/suite31.jpg',
+    'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061748/ouest1.jpg',
     'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061741/maison1.jpg',
-	'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061748/ouest1.jpg',
   ],
   'suite-aglou': [
     'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/suite-aglou/1.jpg',
@@ -13,10 +12,11 @@ export const roomPhotos: Record<string, string[]> = {
     'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/suite-aglou/3.jpg',
   ],
   'suite-imin-torga': [
-    'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/suite-imin-torga/1.jpg',
-    'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/suite-imin-torga/2.jpg',
-    'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/suite-imin-torga/3.jpg',
-  ],
+    'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061898/suite.jpg',
+    'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061759/patio2.jpg',
+    'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061741/maison1.jpg',
+	'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061748/ouest1.jpg',
+ ],
   'suite-tiznit': [
     'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/v1796994366/photo.jpg',
     'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/v1796994542/photo3.jpg',
