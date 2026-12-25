@@ -7,9 +7,9 @@ export const roomPhotos: Record<string, string[]> = {
     'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061741/maison1.jpg',
   ],
   'suite-aglou': [
-    'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/suite-aglou/1.jpg',
-    'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/suite-aglou/2.jpg',
-    'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/suite-aglou/3.jpg',
+    'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061942/terrasse5.jpg',
+    'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061738/maison.jpg',
+    'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061925/terrasse1.jpg',
   ],
   'suite-imin-torga': [
     'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061898/suite.jpg',
