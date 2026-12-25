@@ -44,14 +44,14 @@ export const roomPhotos: Record<string, string[]> = {
     'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/chambre-aftissa/3.jpg',
   ],
   'chambre-aglou': [
-    'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/chambre-aglou/1.jpg',
-    'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/chambre-aglou/2.jpg',
-    'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/chambre-aglou/3.jpg',
+    'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061942/terrasse5.jpg',
+    'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061738/maison.jpg',
+    'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061925/terrasse1.jpg',
   ],
   'salon-dortoir': [
     'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/v1798061766/riad1.jpg',
-    'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/salon-dortoir/2.jpg',
-    'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/salon-dortoir/3.jpg',
+    'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061546/facade2.jpg',
+    'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061736/jardin2.jpg',
   ],
 };
 
