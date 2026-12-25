@@ -49,7 +49,7 @@ export const roomPhotos: Record<string, string[]> = {
     'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/chambre-aglou/3.jpg',
   ],
   'salon-dortoir': [
-    'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/salon-dortoir/1.jpg',
+    'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/v1798061766/riad1.jpg',
     'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/salon-dortoir/2.jpg',
     'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/salon-dortoir/3.jpg',
   ],
