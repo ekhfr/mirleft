@@ -8,10 +8,14 @@ import {
 } from '@nestjs/common';
 import { BookingService } from './booking.service';
 import { CreateBookingDto } from './dto/create-booking.dto';
+import { MailService } from '../mail/mail.service';
 
 @Controller('bookings')
 export class BookingController {
-  constructor(private readonly bookingService: BookingService) {}
+  constructor(
+    private readonly bookingService: BookingService,
+    private readonly mailService: MailService,
+  ) {}
 
   @Post()
   create(@Body() dto: CreateBookingDto) {
@@ -40,5 +44,15 @@ export class BookingController {
   @Post(':id/cancel')
   cancel(@Param('id') id: string, @Body('reason') reason?: string) {
     return this.bookingService.cancel(id, reason);
+  }
+
+  @Post('contact')
+  async contact(@Body() body: { name: string; email: string; message: string }) {
+    const success = await this.mailService.sendContactMessage(
+      body.name,
+      body.email,
+      body.message,
+    );
+    return { success };
   }
 }
