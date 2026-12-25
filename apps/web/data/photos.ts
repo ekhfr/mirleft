@@ -24,9 +24,9 @@ export const roomPhotos: Record<string, string[]> = {
     'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/v1796994541/photo4.jpg',
   ],
   'suite-sidi-ifni': [
-    'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/suite-sidi-ifni/1.jpg',
-    'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/suite-sidi-ifni/2.jpg',
-    'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/suite-sidi-ifni/3.jpg',
+    'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061895/sud-est.jpg',
+    'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061546/facade2.jpg',
+    'https://res.cloudinary.com/mnwkp4jx/image/upload/v1798061744/ouest.jpg',
   ],
   'chambre-ocean': [
     'https://res.cloudinary.com/mnwkp4jx/image/upload/f_auto,q_auto,w_800/mirleft/rooms/chambre-ocean/1.jpg',
